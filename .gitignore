@@ -1,0 +1,30 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Secrets
+.env.local
+.env.*.local
+
+# Vercel
+.vercel/
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+
+# Blender output. Scripts are the source.
+*.blend
+*.blend1
+blender/out/
+blender/__pycache__/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs
+*.log
