@@ -1,21 +1,22 @@
 # Progress
 
-Read this at the start of every session. Update it after every phase.
+Read this and docs/SPEC.md at the start of every session. Update it after every phase.
 
 ## Phases
 
+The brief was replaced on 2026-10-15. Phases follow docs/SPEC.md.
+
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 0 | Setup: rules, folders, Vite app, Blender check, push | Done, waiting for Vercel and Supabase setup |
-| 1 | Footman model, Three.js scene, deploy, Google sign-in | Not started |
-| 2 | Playable local game, 2D mode | Not started |
-| 3 | Remaining five pieces in both sets | Not started |
-| 4 | Online play, server move validation, clocks, matchmaking | Not started |
-| 5 | Elo, tiers, leaderboard, friends, profiles, tests | Not started |
-| 6 | Capture animations | Not started |
-| 7 | Polish, logo, legal pages, custom domain | Not started |
+| 0 | Setup: rules, folders, Vite app, Blender check, push | Done |
+| 1 | Scene, board, placeholder pieces, local play, 2D mode, home | In progress |
+| 2 | Google sign-in, username, schema, online play, server validation, clocks, matchmaking, reconnect | Not started |
+| 3 | Elo, tiers, leaderboard, friends, challenges, profile, tests | Not started |
+| 4 | Blender cleanup of the user's GLB files, replace placeholders | Waiting for models |
+| 5 | Capture animations | Not started |
+| 6 | Polish, About, Terms, Privacy, custom domain | Not started |
 
-Checkpoints: 1 after Phase 1, 2 after Phase 3, 3 after Phase 5. Stop at each and wait for approval.
+Checkpoints: 1 after Phase 1 (screenshots at 1440 and 390), 2 after Phase 3 (two-device test plan). Stop at each and wait for approval.
 
 ## Done
 
@@ -30,20 +31,26 @@ Checkpoints: 1 after Phase 1, 2 after Phase 3, 3 after Phase 5. Stop at each and
 - Toolchain: Node 24.19.0, npm 11.17.0.
 - Commits use SirShadowFax1 with the GitHub noreply address, set for this repo only.
 
+### New brief (2026-10-15)
+- Saved to docs/SPEC.md. CLAUDE.md updated to match: pieces come as GLB, Blender for cleanup only, explicit GRANT in migrations, design check at 1440 and 390.
+
 ## Next
-- User imports the repo into Vercel and creates the Supabase project.
-- Then Phase 1: footman script in Blender, turntable renders, three improvement passes, GLB export, Three.js scene, Google sign-in.
+- Phase 1, in this order: fonts and theme, scene and hall, board, placeholders and loader, game controller, HUD, 2D board, home and menu, then three critique passes per screen.
 
 ## Decisions
-- No UI framework. Plain TypeScript and DOM modules, with a small router when pages are added. Keeps the bundle small and matches the stated stack.
+- No UI framework. Plain TypeScript and DOM modules with a small router. Keeps the bundle small and matches the stated stack.
 - npm is the package manager.
 - Supabase env var names: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`. The legacy anon key also works in the second slot.
 - Vite project written by hand, not from the `create-vite` template, so there are no demo files.
 - TypeScript 7 defaults `types` to an empty list, so `tsconfig.json` lists `vite/client` explicitly.
 - Generated `.blend` files are not committed. The scripts are the source.
-- Scratch renders go in `blender/out/` (ignored). Final turntable images go in `docs/renders/` (committed, small JPG).
+- Scratch renders go in `blender/out/` (ignored). Check images go in `docs/renders/` (committed, small JPG).
 - Shared Blender helpers live in `blender/common.py`.
+- Replaced on 2026-10-15: the plan to model pieces from scratch in Blender with turntable passes. Pieces now come from the user.
+- Home menu: one small "Menu" word in the top-right corner opens the panel list. Chosen by the user.
 
 ## Open problems
-- Tier names must live in one config file, but tiers are also needed in Postgres for tier-change results. Decide in Phase 5 whether the database reads tiers from a seeded table generated from that config, or returns ratings only and the client maps them.
-- Supabase Edge Functions run on Deno. Confirm chess.js loads there through an `npm:` import before Phase 4.
+- `/public/logo.png` is not in the repo yet. The board frame and the DOM use a fallback word mark until it is added.
+- `.env.local` does not exist yet. The Supabase URL and publishable key are needed before Phase 2.
+- Tier names must live in one config file, but tiers are also needed in Postgres for tier-change results. Decide in Phase 3 whether the database reads tiers from a seeded table generated from that config, or returns ratings only and the client maps them.
+- Supabase Edge Functions run on Deno. Confirm chess.js loads there through an `npm:` import before Phase 2.

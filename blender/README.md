@@ -1,21 +1,26 @@
 # Blender scripts
 
-Every 3D piece is built by a script in this folder. The scripts are the source. Generated .blend files are not committed.
+Piece models come from the user as GLB files in `public/pieces/`. Scripts in this folder clean them up. Generated .blend files are not committed.
 
-- `common.py` shared helpers: materials, mesh tools, turntable render, GLB export.
-- One script per piece, for example `footman.py`.
-- Every script is rerunnable. It clears the scene and builds the piece from nothing.
+- `common.py` shared helpers.
+- Every script is rerunnable. It starts from the source GLB each time.
+
+Cleanup targets per piece:
+
+- About 15,000 triangles.
+- Unified materials.
+- Origin at the base center.
+- One height system for all pieces.
+- Textures baked to 1024 px.
+- Draco compression, under 1 MB.
+- A pre-fractured version for death effects.
 
 Run a script:
 
 ```
-"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P blender/footman.py
+"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P blender/<script>.py
 ```
 
-Output:
-
-- GLB files go to `public/pieces/`. Each must be under 1 MB.
-- Scratch renders go to `blender/out/` (not committed).
-- Final turntable images go to `docs/renders/`.
+Scratch renders go to `blender/out/` (not committed). Check images go to `docs/renders/`.
 
 Blender 5.2 has a different Python API from older versions. Check calls against the 5.2 API docs.
