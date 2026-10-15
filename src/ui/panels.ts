@@ -22,6 +22,8 @@ export function openPanel(title: string, content: HTMLElement, opts: { onClose?:
   const catcher = h('div', { class: 'panel-catch', onclick: () => !opts.modal && closePanel() });
   document.body.append(catcher, el);
   current = { el, catcher, onClose: opts.onClose };
+  document.body.classList.add('panel-open');
+  dispatchEvent(new CustomEvent('ob:panel', { detail: { open: true } }));
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('open')));
   (el.querySelector('.panel-head .tbtn') as HTMLElement | null)?.focus({ preventScroll: true });
   return { close: closePanel, body };
@@ -31,6 +33,8 @@ export function closePanel() {
   if (!current) return;
   const { el, catcher, onClose } = current;
   current = null;
+  document.body.classList.remove('panel-open');
+  dispatchEvent(new CustomEvent('ob:panel', { detail: { open: false } }));
   catcher.remove();
   el.classList.remove('open');
   const done = () => el.remove();

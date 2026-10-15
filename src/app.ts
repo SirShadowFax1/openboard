@@ -9,6 +9,9 @@ import { openMenu } from './ui/menu';
 import { closePanel } from './ui/panels';
 import { dismissToast, toast } from './ui/toast';
 
+// Matches .panel width in styles/panels.css.
+const PANEL_WIDTH = 400;
+
 export interface Screen {
   readonly el: HTMLElement;
   readonly slot: HTMLElement;
@@ -33,6 +36,7 @@ export class App {
   private ui: HTMLElement;
   private screen: Screen | null = null;
   private brand: HTMLElement;
+  private panelOpen = false;
 
   constructor(opts: AppOptions) {
     this.stage = opts.stage;
@@ -49,6 +53,10 @@ export class App {
 
     addEventListener('popstate', () => this.route());
     addEventListener('resize', () => this.layout());
+    addEventListener('ob:panel', (e) => {
+      this.panelOpen = (e as CustomEvent<{ open: boolean }>).detail.open;
+      this.layout();
+    });
     addEventListener('pointerdown', unlockAudio, { capture: true });
     addEventListener('keydown', unlockAudio, { capture: true });
     new ResizeObserver(() => this.layout()).observe(this.ui);
@@ -77,7 +85,25 @@ export class App {
     const s = this.screen;
     if (!s) return;
     const rect = s.slot.getBoundingClientRect();
-    this.stage?.resize(innerWidth, innerHeight, { x: rect.left, y: rect.top, w: rect.width, h: rect.height });
+    const fit = { x: rect.left, y: rect.top, w: rect.width, h: rect.height };
+    // A side panel covers the right of wide screens. Move the 3D board into
+    // the space that is left, so the scene stays visible beside it.
+    if (this.panelOpen && innerWidth >= 900) {
+      const free = innerWidth - PANEL_WIDTH - 24;
+      fit.x = 24;
+      fit.w = Math.max(200, free - 24);
+    } else if (this.panelOpen) {
+      // On phones the panel is a bottom sheet. Fit the board above it.
+      const sheet = document.querySelector<HTMLElement>('.panel');
+      if (sheet) {
+        const top = innerHeight - sheet.offsetHeight;
+        fit.x = 16;
+        fit.w = innerWidth - 32;
+        fit.y = 56;
+        fit.h = Math.max(160, top - 56 - 8);
+      }
+    }
+    this.stage?.resize(innerWidth, innerHeight, fit);
     s.layout?.(rect);
   }
 

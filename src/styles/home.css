@@ -29,9 +29,9 @@
 .picker button {
   font-family: var(--text);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 18px;
   letter-spacing: 0.04em;
-  color: var(--bone-faint);
+  color: var(--bone-dim);
   padding: 8px 14px 10px;
   min-width: 64px;
   border-bottom: 2px solid transparent;
@@ -39,7 +39,7 @@
 }
 
 .picker button:hover {
-  color: var(--bone-dim);
+  color: var(--bone);
 }
 
 .picker button[aria-checked='true'] {

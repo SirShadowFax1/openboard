@@ -79,6 +79,9 @@ export class Stage {
 
   setMode(mode: StageMode) {
     if (mode === this.mode) return;
+    // Coming back from 2D: jump to the current view instead of easing from
+    // wherever the camera was left.
+    if (mode === 'live' && this.mode !== null) this.rig.snap();
     this.mode = mode;
     this.canvas.style.visibility = mode === 'hidden' ? 'hidden' : 'visible';
     cancelAnimationFrame(this.raf);

@@ -53,5 +53,7 @@ export function onSettings(fn: (s: Settings) => void): () => void {
   return () => listeners.delete(fn);
 }
 
+// ?reduceMotion in dev simulates the system setting.
 export const prefersReducedMotion = () =>
-  typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (import.meta.env.DEV && new URLSearchParams(location.search).has('reduceMotion')) ||
+  (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);

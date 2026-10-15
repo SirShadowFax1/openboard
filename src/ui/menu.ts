@@ -8,17 +8,17 @@ export interface MenuContext {
 }
 
 export function openMenu(ctx: MenuContext) {
-  const later = (label: string) =>
-    h('li', {}, h('button', { class: 'row-btn', disabled: true }, label, h('span', { class: 'note' }, 'Needs sign-in, coming next')));
+  const later = (label: string, note: string) =>
+    h('li', {}, h('button', { class: 'row-btn', disabled: true }, label, h('span', { class: 'note' }, note)));
   const list = h(
     'ul',
     { class: 'rows' },
     h('li', {}, h('button', { class: 'row-btn', onclick: () => openSettings() }, 'Settings')),
-    later('Leaderboard'),
-    later('Friends'),
-    later('Profile'),
-    later('Sign in'),
-    ctx.inGame && h('li', {}, h('button', { class: 'row-btn danger', onclick: () => ctx.leaveGame() }, 'Leave game')),
+    later('Sign in', 'Not open yet'),
+    later('Leaderboard', 'After sign-in'),
+    later('Friends', 'After sign-in'),
+    later('Profile', 'After sign-in'),
+    ctx.inGame && h('li', {}, h('button', { class: 'row-btn', onclick: () => ctx.leaveGame() }, 'Leave game', h('span', { class: 'note' }, 'This game ends'))),
   );
   openPanel('Menu', list);
 }

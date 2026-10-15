@@ -66,11 +66,21 @@ async function boot() {
   app.start();
   if (import.meta.env.DEV) {
     // Saves the canvas at full resolution to .shots/<name>.png (see vite.config.ts).
-    const shot = async (name: string) => {
+    // Optional crop in CSS px, enlarged by `zoom`.
+    const shot = async (name: string, crop?: [number, number, number, number], zoom = 2) => {
       if (!stage) return 'no stage';
       stage.rig.update(0);
       stage.renderer.render(stage.scene, stage.rig.camera);
-      const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'));
+      let src: HTMLCanvasElement = canvas;
+      if (crop) {
+        const k = canvas.width / canvas.clientWidth;
+        const [x, y, w, h] = crop;
+        src = document.createElement('canvas');
+        src.width = w * zoom;
+        src.height = h * zoom;
+        src.getContext('2d')!.drawImage(canvas, x * k, y * k, w * k, h * k, 0, 0, w * zoom, h * zoom);
+      }
+      const blob = await new Promise<Blob | null>((r) => src.toBlob(r, 'image/png'));
       return blob ? (await fetch(`/__shot?name=${name}`, { method: 'POST', body: blob })).status : 'no blob';
     };
     // Test driver: plays moves like "e2e4 e7e5" through real pointer events.

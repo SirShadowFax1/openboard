@@ -40,7 +40,7 @@ export class GameScreen implements Screen {
   private bottom: PlayerUi;
   private moves: HTMLElement;
   private controls: HTMLElement;
-  private raf = 0;
+  private timer: ReturnType<typeof setInterval> | undefined;
   private offs: (() => void)[] = [];
   private gameOffs: (() => void)[] = [];
   private confirming = false;
@@ -81,16 +81,16 @@ export class GameScreen implements Screen {
     };
     addEventListener('keydown', onKey);
     this.offs.push(() => removeEventListener('keydown', onKey));
-    const loop = () => {
-      this.raf = requestAnimationFrame(loop);
+    // An interval, not animation frames, so a flag still falls when the page
+    // is not drawing.
+    this.timer = setInterval(() => {
       this.game.tick();
       this.renderClocks();
-    };
-    this.raf = requestAnimationFrame(loop);
+    }, 100);
   }
 
   unmount() {
-    cancelAnimationFrame(this.raf);
+    clearInterval(this.timer);
     this.offs.forEach((f) => f());
     this.gameOffs.forEach((f) => f());
     this.view?.setInput(null);
@@ -141,6 +141,7 @@ export class GameScreen implements Screen {
         });
         this.renderMoves();
         this.renderPlayers();
+        this.renderControls();
       }),
       g.on('promotion', async ({ to, color }) => {
         const choice = await pickPromotion(color, this.view?.squareScreenPos(to) ?? null);
@@ -173,7 +174,8 @@ export class GameScreen implements Screen {
     const v = this.view;
     v.setOrientation(this.orientation);
     v.sync(this.game.pieces());
-    v.setSelection(null, []);
+    const sel = this.game.selection();
+    v.setSelection(sel.square, sel.targets);
     const last = this.game.lastMove();
     v.setLastMove(last);
     v.setCheck(this.game.checkSquare());
@@ -249,7 +251,8 @@ export class GameScreen implements Screen {
 
   private renderClocks() {
     const g = this.game;
-    const active = g.over ? null : g.clock.active ?? (g.history().length === 0 ? 'w' : null);
+    // Before the first move no clock runs, but the side to move is still shown.
+    const active = g.over ? null : (g.clock.active ?? g.turn);
     for (const ui of [this.top, this.bottom]) {
       const color = ui.el.dataset.color as Color;
       const ms = g.clock.remaining(color);

@@ -86,10 +86,6 @@
   color: var(--bone-faint);
 }
 
-.row-btn.danger {
-  color: var(--red-bright);
-}
-
 .setting {
   display: flex;
   align-items: center;
@@ -185,6 +181,12 @@
 }
 
 @media (max-width: 899px) {
+  /* The board moves up above the sheet, where the clocks sit. Hide them meanwhile. */
+  body.panel-open .game .player,
+  body.panel-open .game .moves {
+    visibility: hidden;
+  }
+
   .panel {
     top: auto;
     left: 0;

@@ -21,7 +21,7 @@ interface View {
 }
 
 // Home view angle around the board, in landscape and portrait.
-const HOME_AZ: [number, number] = [0.55, 0.32];
+const HOME_AZ: [number, number] = [0.55, 0.22];
 
 // Polar angle (from straight down) for each preset, in landscape and portrait.
 const POLAR: Record<CameraPreset, [number, number]> = {

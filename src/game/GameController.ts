@@ -82,6 +82,11 @@ export class GameController implements BoardInput {
     return this.chess.findPiece({ type: 'k', color: turn })[0] ?? null;
   }
 
+  // Current selection, so a view that is swapped in can show it.
+  selection(): { square: Square | null; targets: Target[] } {
+    return { square: this.selected, targets: this.targetList() };
+  }
+
   get turn(): Color {
     return this.chess.turn();
   }
@@ -172,10 +177,11 @@ export class GameController implements BoardInput {
       list.push(m);
       this.targets.set(m.to, list);
     }
-    this.emit('select', {
-      square,
-      targets: [...this.targets.entries()].map(([sq, ms]) => ({ square: sq, capture: ms.some((m) => !!m.captured) })),
-    });
+    this.emit('select', { square, targets: this.targetList() });
+  }
+
+  private targetList(): Target[] {
+    return [...this.targets.entries()].map(([sq, ms]) => ({ square: sq, capture: ms.some((m) => !!m.captured) }));
   }
 
   private clearSelection() {

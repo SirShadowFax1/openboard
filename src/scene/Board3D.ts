@@ -43,9 +43,9 @@ export class Board3D implements BoardView {
   private dropTarget: THREE.Mesh;
   private dots: THREE.Mesh[] = [];
   private rings: THREE.Mesh[] = [];
-  private dotGeo = new THREE.CircleGeometry(0.13, 28);
-  private ringGeo = new THREE.RingGeometry(0.39, 0.47, 40);
-  private markMat: THREE.MeshStandardMaterial;
+  private dotGeo = new THREE.CircleGeometry(0.15, 28);
+  private ringGeo = new THREE.RingGeometry(0.4, 0.47, 40);
+  private markMat: THREE.MeshBasicMaterial;
 
   private drag: {
     pointerId: number;
@@ -89,7 +89,8 @@ export class Board3D implements BoardView {
     ring.position.y = 0.003;
     this.check.add(ring);
     this.dropTarget = new THREE.Mesh(square(), new THREE.MeshBasicMaterial({ map: outlineTexture(), transparent: true, depthWrite: false }));
-    this.markMat = new THREE.MeshStandardMaterial({ color: palette.ink, transparent: true, opacity: 0.55, depthWrite: false, roughness: 0.9 });
+    // Unlit bronze, so legal moves read on light squares, dark squares and in shadow.
+    this.markMat = new THREE.MeshBasicMaterial({ color: palette.bronzeBright, transparent: true, opacity: 0.8, depthWrite: false });
     for (const m of [this.lastFrom, this.lastTo, this.selected, this.check, this.dropTarget]) {
       m.visible = false;
       m.renderOrder = 1;
