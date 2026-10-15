@@ -1,0 +1,128 @@
+.home {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 64px 1fr auto;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+
+.home .board-slot {
+  grid-row: 2;
+  margin: 0 var(--gutter);
+}
+
+.home-controls {
+  grid-row: 3;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-top: 8px;
+}
+
+.picker {
+  display: flex;
+  gap: 4px;
+}
+
+.picker button {
+  font-family: var(--text);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--bone-faint);
+  padding: 8px 14px 10px;
+  min-width: 64px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.picker button:hover {
+  color: var(--bone-dim);
+}
+
+.picker button[aria-checked='true'] {
+  color: var(--bone);
+  border-bottom-color: var(--bronze);
+}
+
+.play-btn {
+  font-family: var(--display);
+  font-size: 34px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--bronze);
+  padding: 12px 0 13px;
+  width: 280px;
+  box-shadow: 0 2px 0 var(--bronze-dark), 0 10px 30px rgba(0, 0, 0, 0.55);
+  transition: background 0.15s, transform 0.1s var(--ease-heavy);
+}
+
+.play-btn:hover {
+  background: var(--bronze-bright);
+}
+
+.play-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--bronze-dark), 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.mode-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 280px;
+}
+
+.mode-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 13px 16px 14px;
+  background: var(--ink-2);
+  border: 1px solid var(--ink-4);
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.mode-btn:hover:not(:disabled) {
+  border-color: var(--bronze);
+  background: var(--ink-3);
+}
+
+.mode-btn .name {
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mode-btn .note {
+  font-size: 13px;
+  color: var(--bone-faint);
+}
+
+.mode-btn:disabled .name {
+  color: var(--bone-faint);
+}
+
+@media (max-width: 899px) {
+  .home {
+    grid-template-rows: 56px 1fr auto;
+  }
+
+  .play-btn,
+  .mode-choice {
+    width: min(320px, calc(100vw - 2 * var(--gutter)));
+  }
+
+  .picker button {
+    min-width: 0;
+    padding: 8px 12px 10px;
+  }
+}

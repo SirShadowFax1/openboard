@@ -1,0 +1,176 @@
+:root {
+  --ink: #0c0b0a;
+  --ink-2: #151311;
+  --ink-3: #211e1a;
+  --ink-4: #2e2a25;
+  --bone: #e6dcc6;
+  --bone-dim: #a59b87;
+  --bone-faint: #6f675a;
+  --bronze: #a8793a;
+  --bronze-bright: #cf9d55;
+  --bronze-dark: #5e4220;
+  --red: #b0281c;
+  --red-bright: #d23a2b;
+
+  --display: 'Germania One', 'Alegreya Sans', serif;
+  --text: 'Alegreya Sans', serif;
+
+  --gutter: 24px;
+  --ease-heavy: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: dark;
+  font-family: var(--text);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--bone);
+  background: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --gutter: 16px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  overscroll-behavior: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bronze-bright);
+  outline-offset: 3px;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#ui .live {
+  pointer-events: auto;
+}
+
+/* Small text button used across the HUD and panels. */
+.tbtn {
+  font-family: var(--text);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  padding: 10px 12px;
+  min-height: 40px;
+  transition: color 0.15s;
+}
+
+.tbtn:hover:not(:disabled) {
+  color: var(--bone);
+}
+
+.tbtn:disabled {
+  color: var(--bone-faint);
+}
+
+.tbtn.danger {
+  color: var(--red-bright);
+}
+
+.tbtn.danger:hover {
+  color: #ef5a48;
+}
+
+.menu-btn {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: calc(var(--gutter) - 12px);
+}
+
+.brand {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: var(--gutter);
+  padding: 6px 0;
+}
+
+.brand .wordmark {
+  font-size: 22px;
+}
+
+.brand .logo {
+  width: 132px;
+  height: 28px;
+  -webkit-mask-position: left center;
+  mask-position: left center;
+}
+
+/* Name in the display face, used when the logo file is missing. */
+.wordmark {
+  font-family: var(--display);
+  letter-spacing: 0.08em;
+  color: var(--bone);
+}
+
+/* The logo is black on transparent. On dark ground it is filled with bone. */
+.logo {
+  display: block;
+  background: var(--bone);
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

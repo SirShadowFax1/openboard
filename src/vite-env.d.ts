@@ -6,3 +6,9 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+declare module 'virtual:piece-manifest' {
+  // File names in public/pieces, for example "light_footman.glb".
+  const files: string[];
+  export default files;
+}

@@ -26,5 +26,8 @@ desktop.ini
 .vscode/
 .idea/
 
+# Dev render captures
+.shots/
+
 # Logs
 *.log

@@ -2,7 +2,13 @@
   "permissions": {
     "allow": [
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(npm install *)",
+      "Bash(npm uninstall *)",
+      "Bash(node -e \"const p=require\\('./node_modules/three/package.json'\\); console.log\\(JSON.stringify\\(p.exports,null,1\\).slice\\(0,600\\)\\)\")",
+      "Bash(npm view *)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)"
     ]
   }
 }

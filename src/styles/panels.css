@@ -1,0 +1,203 @@
+/* Panels slide over the scene. The scene keeps running behind them. */
+.panel-catch {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+}
+
+.panel {
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-2);
+  border-left: 1px solid var(--ink-4);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+  transform: translateX(100%);
+  transition: transform 0.32s var(--ease-heavy);
+  pointer-events: auto;
+}
+
+.panel.open {
+  transform: none;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 12px 14px var(--gutter);
+  border-bottom: 1px solid var(--ink-3);
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 30px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px var(--gutter) 24px;
+}
+
+/* Rows in the menu and in settings. */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rows > li {
+  border-bottom: 1px solid var(--ink-3);
+}
+
+.row-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 16px 0;
+  text-align: left;
+  font-size: 18px;
+  color: var(--bone);
+  transition: color 0.15s;
+}
+
+.row-btn:hover:not(:disabled) {
+  color: var(--bronze-bright);
+}
+
+.row-btn:disabled {
+  color: var(--bone-faint);
+}
+
+.row-btn .note {
+  font-size: 13px;
+  color: var(--bone-faint);
+}
+
+.row-btn.danger {
+  color: var(--red-bright);
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+}
+
+.setting .label {
+  font-size: 17px;
+}
+
+.setting .hint {
+  display: block;
+  font-size: 13px;
+  color: var(--bone-faint);
+  margin-top: 2px;
+}
+
+/* Two-way switch with words, not a pill. */
+.seg {
+  display: flex;
+  border: 1px solid var(--ink-4);
+  flex-shrink: 0;
+}
+
+.seg button {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  min-width: 52px;
+  color: var(--bone-faint);
+  transition: background 0.15s, color 0.15s;
+}
+
+.seg button[aria-checked='true'] {
+  background: var(--ink-4);
+  color: var(--bone);
+}
+
+/* Game over. */
+.result h3 {
+  margin: 18px 0 2px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 44px;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.result p {
+  margin: 0 0 26px;
+  color: var(--bone-dim);
+  font-size: 17px;
+}
+
+.result .actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result .primary {
+  font-family: var(--display);
+  font-size: 26px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--bronze);
+  padding: 10px 0 11px;
+  transition: background 0.15s;
+}
+
+.result .primary:hover {
+  background: var(--bronze-bright);
+}
+
+.result .secondary {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  padding: 12px 0;
+  border: 1px solid var(--ink-4);
+}
+
+.result .secondary:hover {
+  color: var(--bone);
+  border-color: var(--bone-faint);
+}
+
+@media (max-width: 899px) {
+  .panel {
+    top: auto;
+    left: 0;
+    width: auto;
+    max-height: 78vh;
+    border-left: 0;
+    border-top: 1px solid var(--ink-4);
+    box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.5);
+    transform: translateY(100%);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .panel-head h2 {
+    font-size: 26px;
+  }
+}
